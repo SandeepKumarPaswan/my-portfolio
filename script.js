@@ -325,77 +325,27 @@ if (contactForm) {
 
 }
 
-// Contact form: send without page reload
-(function () {
-    const form = document.getElementById('contactForm');
-    if (!form) return;
-
-    const button = form.querySelector('.contact-submit-btn');
-
-    function showAlert(text, success) {
-        const box = document.createElement('div');
-        box.className = 'form-alert ' + (success ? 'success-alert' : 'error-alert');
-        box.textContent = text;
-        form.before(box);
-    }
-
-    form.addEventListener('submit', async function (event) {
-        event.preventDefault(); // stops the reload
-
-        // Remove old messages
-        form.parentElement.querySelectorAll('.form-alert, .field-error')
-            .forEach(el => el.remove());
-
-        button.disabled = true;
-
-        try {
-            const response = await fetch(form.getAttribute('action'), {
-                method: 'POST',
-                body: new FormData(form),
-                headers: { 'X-Requested-With': 'XMLHttpRequest' }
-            });
-            const data = await response.json();
-
-            // Show errors under each field
-            Object.entries(data.errors).forEach(([name, text]) => {
-                const span = document.createElement('span');
-                span.className = 'field-error';
-                span.textContent = text;
-                form.elements.namedItem(name).closest('.form-group').appendChild(span);
-            });
-
-            if (data.message) showAlert(data.message, data.success);
-            if (data.success) form.reset();
-
-        } catch (error) {
-            showAlert('Unable to send your message. Please try again.', false);
-        } finally {
-            button.disabled = false;
-        }
-    });
-})();
-
-
 // 28-dec-26
 
 // ======================================
 // PAGE LOADER
 // ======================================
 
-window.addEventListener("load", function () {
+document.addEventListener("DOMContentLoaded", function () {
 
     const pageLoader = document.getElementById("pageLoader");
 
     if (pageLoader) {
+
         pageLoader.classList.add("hide");
 
         setTimeout(function () {
             pageLoader.remove();
         }, 500);
+
     }
 
 });
-
 
 // ======================================
 // BACK TO TOP BUTTON
