@@ -1064,59 +1064,65 @@
 
             </div>
 
-            <!-- Contact Form -->
-            <div class="contact-form-wrapper">
+           
+<!-- Contact Form -->
+<div class="contact-form-wrapper">
 
-               
+    <form class="contact-form"
+          id="contactForm"
+          action="https://formspree.io/f/mgaydgqp"
+          method="POST">
 
-                <form class="contact-form" id="contactForm">
+        <div class="form-row">
 
-    <div class="form-row">
+            <div class="form-group">
+                <label for="contactName">Full Name</label>
+                <input type="text"
+                       id="contactName"
+                       name="name"
+                       placeholder="Enter your name"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="contactEmail">Email Address</label>
+                <input type="email"
+                       id="contactEmail"
+                       name="email"
+                       placeholder="Enter your email"
+                       required>
+            </div>
+
+        </div>
 
         <div class="form-group">
-            <label for="contactName">Full Name</label>
+            <label for="contactSubject">Subject</label>
             <input type="text"
-                   id="contactName"
-                   name="name"
-                   placeholder="Enter your name"
+                   id="contactSubject"
+                   name="subject"
+                   placeholder="Enter subject"
                    required>
         </div>
 
         <div class="form-group">
-            <label for="contactEmail">Email Address</label>
-            <input type="email"
-                   id="contactEmail"
-                   name="email"
-                   placeholder="Enter your email"
-                   required>
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage"
+                      name="message"
+                      rows="6"
+                      placeholder="Write your message..."
+                      required></textarea>
         </div>
 
-    </div>
+        <button type="submit" class="contact-submit-btn">
+            Send Message
+            <i class="fas fa-paper-plane"></i>
+        </button>
 
-    <div class="form-group">
-        <label for="contactSubject">Subject</label>
-        <input type="text"
-               id="contactSubject"
-               name="subject"
-               placeholder="Enter subject"
-               required>
-    </div>
+        <p id="formResponse" role="status" aria-live="polite"></p>
 
-    <div class="form-group">
-        <label for="contactMessage">Message</label>
-        <textarea id="contactMessage"
-                  name="message"
-                  rows="6"
-                  placeholder="Write your message..."
-                  required></textarea>
-    </div>
+    </form>
 
-    <button type="submit" class="contact-submit-btn">
-        Send Message
-        <i class="fas fa-paper-plane"></i>
-    </button>
-
-</form>
+</div>
 
             </div>
 
