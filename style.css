@@ -2684,14 +2684,11 @@ a {
     display: flex;
     align-items: center;
     gap: 12px;
-
     padding: 16px 20px;
     margin-bottom: 25px;
-
     border-radius: 10px;
     font-size: 15px;
     font-weight: 500;
-
     animation: alertSlide 0.4s ease;
 }
 
@@ -2724,7 +2721,10 @@ a {
 }
 
 
-/* Experience: 2 cards, poori width */
+/* =====================================
+   EXPERIENCE SECTION
+===================================== */
+
 .experience .timeline {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     max-width: 100%;
@@ -2737,11 +2737,21 @@ a {
     }
 }
 
-/* upar ka extra gap kam */
-#skills { padding-bottom: 40px; }
-.section.experience { padding-top: 40px; }
+/* Reduce Extra Spacing */
 
-/* Education: two cards per row */
+#skills {
+    padding-bottom: 40px;
+}
+
+.section.experience {
+    padding-top: 40px;
+}
+
+
+/* =====================================
+   EDUCATION SECTION
+===================================== */
+
 .education .education-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -2752,23 +2762,33 @@ a {
     }
 }
 
+
+/* =====================================
+   CONTACT FORM VALIDATION
+===================================== */
+
 .field-error {
     display: block;
-    color: #ff3333;
-    font-size: 13px;
+    color: #ff4d5a;
+    font-size: 12px;
     margin-top: 5px;
+    min-height: 16px;
     font-weight: 500;
 }
 
-/* Contact Form Submit Button */
-
-.contact-submit-btn:disabled {
-    opacity: 0.7;
-    cursor: not-allowed;
-    transform: none;
+.input-error {
+    border-color: #ff4d5a !important;
 }
 
-/* Form Status */
+.input-error:focus {
+    border-color: #ff4d5a !important;
+    box-shadow: 0 0 0 3px rgba(255, 77, 90, 0.12) !important;
+}
+
+
+/* =====================================
+   CONTACT FORM STATUS
+===================================== */
 
 #formStatus {
     margin-bottom: 15px;
@@ -2776,5 +2796,16 @@ a {
 
 #formStatus:empty {
     display: none;
+}
+
+
+/* =====================================
+   CONTACT FORM SUBMIT BUTTON
+===================================== */
+
+.contact-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
 }
 
