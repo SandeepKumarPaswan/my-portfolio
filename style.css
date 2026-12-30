@@ -2759,3 +2759,22 @@ a {
     margin-top: 5px;
     font-weight: 500;
 }
+
+/* Contact Form Submit Button */
+
+.contact-submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Form Status */
+
+#formStatus {
+    margin-bottom: 15px;
+}
+
+#formStatus:empty {
+    display: none;
+}
+
