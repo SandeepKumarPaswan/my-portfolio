@@ -304,77 +304,158 @@ if ("IntersectionObserver" in window) {
 
 }
 
- // 7. CONTACT FORM - FORMSPREE
+// 7. CONTACT FORM - VALIDATION + FORMSPREE
 
 const contactForm = document.getElementById("contactForm");
-const formResponse = document.getElementById("formResponse");
 
-if (contactForm && formResponse) {
+if (contactForm) {
 
-    contactForm.addEventListener("submit", async function (event) {
+    const submitBtn = document.getElementById("submitBtn");
+    const formStatus = document.getElementById("formStatus");
+
+    const nameInput = document.getElementById("contactName");
+    const emailInput = document.getElementById("contactEmail");
+    const subjectInput = document.getElementById("contactSubject");
+    const messageInput = document.getElementById("contactMessage");
+
+    // Clear individual error
+    function clearError(input, errorId) {
+        document.getElementById(errorId).textContent = "";
+        input.classList.remove("input-error");
+    }
+
+    // Show validation error
+    function showError(input, errorId, message) {
+        document.getElementById(errorId).textContent = message;
+        input.classList.add("input-error");
+    }
+
+    // Validate form
+    function validateForm() {
+
+        let isValid = true;
+
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim();
+        const subject = subjectInput.value.trim();
+        const message = messageInput.value.trim();
+
+        // Clear previous errors
+        clearError(nameInput, "nameError");
+        clearError(emailInput, "emailError");
+        clearError(subjectInput, "subjectError");
+        clearError(messageInput, "messageError");
+
+        formStatus.textContent = "";
+
+        // Name validation
+        if (name === "") {
+            showError(nameInput, "nameError", "Please enter your name.");
+            isValid = false;
+        } else if (!/^[a-zA-Z ]+$/.test(name)) {
+            showError(nameInput, "nameError", "Name should contain only letters and spaces.");
+            isValid = false;
+        }
+
+        // Email validation
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (email === "") {
+            showError(emailInput, "emailError", "Please enter your email.");
+            isValid = false;
+        } else if (!emailPattern.test(email)) {
+            showError(emailInput, "emailError", "Please enter a valid email address.");
+            isValid = false;
+        }
+
+        // Subject validation
+        if (subject === "") {
+            showError(subjectInput, "subjectError", "Please enter a subject.");
+            isValid = false;
+        } else if (subject.length < 3) {
+            showError(subjectInput, "subjectError", "Subject must be at least 3 characters.");
+            isValid = false;
+        }
+
+        // Message validation
+        if (message === "") {
+            showError(messageInput, "messageError", "Please enter your message.");
+            isValid = false;
+        } else if (message.length < 10) {
+            showError(messageInput, "messageError", "Message must be at least 10 characters.");
+            isValid = false;
+        }
+
+        return isValid;
+    }
+
+    // Remove error while typing
+    nameInput.addEventListener("input", () => clearError(nameInput, "nameError"));
+    emailInput.addEventListener("input", () => clearError(emailInput, "emailError"));
+    subjectInput.addEventListener("input", () => clearError(subjectInput, "subjectError"));
+    messageInput.addEventListener("input", () => clearError(messageInput, "messageError"));
+
+    // Form submission
+    contactForm.addEventListener("submit", async function(event) {
 
         event.preventDefault();
 
-        const submitButton = contactForm.querySelector(
-            ".contact-submit-btn"
-        );
+        if (!validateForm()) {
+            return;
+        }
 
-        submitButton.disabled = true;
-
-        submitButton.innerHTML = "Sending...";
-
-        formResponse.textContent = "";
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = 'Sending... <i class="fas fa-spinner fa-spin"></i>';
 
         try {
 
-            const response = await fetch(contactForm.action, {
-
-                method: "POST",
-
-                body: new FormData(contactForm),
-
-                headers: {
-                    "Accept": "application/json"
+            const response = await fetch(
+                "https://formspree.io/f/mgaydgqp",
+                {
+                    method: "POST",
+                    body: new FormData(contactForm),
+                    headers: {
+                        "Accept": "application/json"
+                    }
                 }
+            );
 
-            });
+            const result = await response.json();
 
             if (response.ok) {
 
-                formResponse.textContent =
+                formStatus.textContent =
                     "Thank you! Your message has been sent successfully.";
 
-                formResponse.className = "success-message";
+                formStatus.className = "form-alert success-alert";
 
                 contactForm.reset();
 
             } else {
 
-                formResponse.textContent =
-                    "Unable to send your message. Please try again.";
+                formStatus.textContent =
+                    result.errors
+                        ? result.errors.map(error => error.message).join(", ")
+                        : "Unable to send your message. Please try again.";
 
-                formResponse.className = "error-message";
-
+                formStatus.className = "form-alert error-alert";
             }
 
         } catch (error) {
 
-            formResponse.textContent =
+            formStatus.textContent =
                 "Something went wrong. Please try again.";
 
-            formResponse.className = "error-message";
+            formStatus.className = "form-alert error-alert";
 
         } finally {
 
-            submitButton.disabled = false;
+            submitBtn.disabled = false;
 
-            submitButton.innerHTML =
+            submitBtn.innerHTML =
                 'Send Message <i class="fas fa-paper-plane"></i>';
-
         }
-
     });
-
 }
 
 
