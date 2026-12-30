@@ -1,7 +1,6 @@
 
-// =====================================
+
 // 1. MOBILE NAVIGATION
-// =====================================
 
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
@@ -305,25 +304,79 @@ if ("IntersectionObserver" in window) {
 
 }
 
-
-// =====================================
-// 7. CONTACT FORM VALIDATION
-// =====================================
+ // 7. CONTACT FORM - FORMSPREE
 
 const contactForm = document.getElementById("contactForm");
+const formResponse = document.getElementById("formResponse");
 
-if (contactForm) {
+if (contactForm && formResponse) {
 
-    contactForm.addEventListener("submit", function(event) {
+    contactForm.addEventListener("submit", async function (event) {
 
-        // Allow PHP to handle all validation
-        // Do not display browser default messages
+        event.preventDefault();
 
-        event.stopPropagation();
+        const submitButton = contactForm.querySelector(
+            ".contact-submit-btn"
+        );
+
+        submitButton.disabled = true;
+
+        submitButton.innerHTML = "Sending...";
+
+        formResponse.textContent = "";
+
+        try {
+
+            const response = await fetch(contactForm.action, {
+
+                method: "POST",
+
+                body: new FormData(contactForm),
+
+                headers: {
+                    "Accept": "application/json"
+                }
+
+            });
+
+            if (response.ok) {
+
+                formResponse.textContent =
+                    "Thank you! Your message has been sent successfully.";
+
+                formResponse.className = "success-message";
+
+                contactForm.reset();
+
+            } else {
+
+                formResponse.textContent =
+                    "Unable to send your message. Please try again.";
+
+                formResponse.className = "error-message";
+
+            }
+
+        } catch (error) {
+
+            formResponse.textContent =
+                "Something went wrong. Please try again.";
+
+            formResponse.className = "error-message";
+
+        } finally {
+
+            submitButton.disabled = false;
+
+            submitButton.innerHTML =
+                'Send Message <i class="fas fa-paper-plane"></i>';
+
+        }
 
     });
 
 }
+
 
 // 28-dec-26
 
